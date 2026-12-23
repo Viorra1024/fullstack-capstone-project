@@ -1,0 +1,28 @@
+﻿name: GiftLink CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify project structure
+        run: |
+          echo "Checking required files..."
+          test -f .github/ISSUE_TEMPLATE/user-story.md
+          test -f giftlink-backend/models/db.js
+          test -f giftlink-backend/routes/giftRoutes.js
+          test -f giftlink-backend/routes/searchRoutes.js
+          test -f giftlink-backend/routes/authRoutes.js
+          test -f giftlink-backend/app.js
+          test -f sentiment/index.js
+          test -f giftlink-frontend/src/components/RegisterPage/RegisterPage.js
+          test -f giftlink-frontend/src/components/LoginPage/LoginPage.js
+          echo "All required files are present."
