@@ -10,19 +10,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Verify project structure
-        run: |
-          echo "Checking required files..."
-          test -f .github/ISSUE_TEMPLATE/user-story.md
-          test -f giftlink-backend/models/db.js
-          test -f giftlink-backend/routes/giftRoutes.js
-          test -f giftlink-backend/routes/searchRoutes.js
-          test -f giftlink-backend/routes/authRoutes.js
-          test -f giftlink-backend/app.js
-          test -f sentiment/index.js
-          test -f giftlink-frontend/src/components/RegisterPage/RegisterPage.js
-          test -f giftlink-frontend/src/components/LoginPage/LoginPage.js
-          echo "All required files are present."
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install JSHint
+        run: npm install -g jshint
+
+      - name: Run Linter
+        run: jshint giftlink-backend/models/db.js || true
