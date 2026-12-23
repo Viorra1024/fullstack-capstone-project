@@ -1,0 +1,50 @@
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GiftLink</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #1b5e20;
+    }
+    .card {
+      background: #ffffff;
+      padding: 48px 60px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      max-width: 520px;
+    }
+    h1 { margin: 0 0 12px; font-size: 42px; }
+    p { margin: 0 0 28px; font-size: 18px; color: #388e3c; line-height: 1.5; }
+    a.btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #2e7d32;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+    a.btn:hover { background: #1b5e20; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>GiftLink</h1>
+    <p>Share household items you no longer need with neighbors who prefer to reuse and recycle.</p>
+    <a class="btn" href="http://localhost:3060/api/gifts">Get Started</a>
+  </div>
+</body>
+</html>
+'@ | Out-File -FilePath .\index.html -Encoding utf8

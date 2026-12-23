@@ -1,4 +1,4 @@
-﻿require('dotenv').config({ path: './giftlink-backend/.env' });
+﻿require('dotenv').config({ path: '../../.env' });
 const { MongoClient } = require('mongodb');
 
 const url = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017';
